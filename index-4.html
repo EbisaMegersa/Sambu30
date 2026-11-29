@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iqqille Maatiyaa — Qarshii Maatiyaa</title>
+<style>
+:root{
+  --green:#0e7c3f; --green-dark:#0a5c2f; --gold:#f5b301;
+  --bg:#f3f6f3; --card:#ffffff; --text:#1c2b21; --muted:#6b7c70;
+  --red:#c0392b; --border:#dde6df;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:30px 16px 24px;text-align:center;border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(14,124,63,.25)}
+header h1{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800;letter-spacing:.5px}
+header .sub{opacity:.9;font-size:clamp(.85rem,3vw,1rem);margin-top:4px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;margin-top:12px;font-size:.9rem}
+.badge.warn{background:#fff3cd;color:#7a5c00;border-color:#e6cf80}
+.badge.today{font-weight:600}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-26px 0 18px}
+.stat{background:var(--card);border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.08);border:1px solid var(--border)}
+.stat .num{font-size:clamp(1.15rem,4.5vw,1.6rem);font-weight:800;color:var(--green)}
+.stat .lbl{font-size:.78rem;color:var(--muted);margin-top:4px}
+
+section{margin-bottom:26px}
+h2{font-size:1.15rem;color:var(--green-dark);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h3{font-size:1rem;color:var(--green-dark);margin:14px 0 8px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+
+/* month picker */
+.picker{display:flex;gap:10px;flex-wrap:wrap}
+select,input{font:inherit;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text);width:100%}
+select:focus,input:focus{outline:none;border-color:var(--green)}
+.picker select{flex:1;min-width:140px}
+
+/* payment list */
+#list-title{margin-bottom:10px}
+.pay-card{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--green);border-radius:12px;padding:13px 15px;margin-bottom:10px;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.pay-card .row{display:flex;gap:6px;flex-wrap:wrap}
+.pay-card .lbl{color:var(--muted);font-weight:600;min-width:86px}
+.pay-card .amt{font-weight:800;color:var(--green)}
+.empty{color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:18px;text-align:center}
+.btn-del{position:absolute;top:10px;right:10px;background:#fdecea;color:var(--red);border:1px solid #f5c6c0;border-radius:8px;padding:4px 10px;font-size:.8rem;cursor:pointer}
+.btn-del:hover{background:var(--red);color:#fff}
+
+/* forms & admin */
+.form-grid{display:grid;gap:10px}
+@media(min-width:640px){.form-grid.two{grid-template-columns:1fr 1fr}}
+label{font-size:.83rem;color:var(--muted);display:block;margin-bottom:4px;font-weight:600}
+.btn{background:var(--green);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.btn:hover{background:var(--green-dark)}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border);border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}
+.btn-ghost:hover{border-color:var(--red);color:var(--red)}
+.msg{font-size:.85rem;margin-top:8px;min-height:1em}
+.msg.err{color:var(--red)} .msg.ok{color:var(--green)}
+.hint{font-size:.83rem;color:var(--muted);margin-bottom:10px}
+.admin-box{border:2px dashed var(--border)}
+.admin-box.open{border-style:solid;border-color:var(--gold)}
+#admin-login{max-width:340px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:420px;background:#fff;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+th{background:#eef5ef;color:var(--green-dark);font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}
+tr:last-child td{border-bottom:none}
+td .mini{background:var(--gold);color:#5c4300;border:none;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:.8rem}
+.mode-note{background:#fff8e6;border:1px solid #ecd98a;color:#7a5c00;border-radius:12px;padding:10px 14px;font-size:.85rem;margin-bottom:18px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px 10px 30px}
+.demo-note-admin{font-size:.82rem;color:#7a5c00;background:#fff8e6;border-radius:8px;padding:6px 10px;margin-bottom:10px}
+@media(max-width:640px){
+  .stats{grid-template-columns:1fr;gap:8px}
+  .stat{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+  .stat .lbl{margin-top:0}
+  .pay-card .lbl{min-width:70px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💰 Iqqille Maatiyaa</h1>
+  <div class="sub">Qarshii maatiyaa ji'a ji'an waliin ol kaa'uu fi hordofuu</div>
+  <div class="badge today" id="today-badge">Har'a: …</div>
+  <div id="mode-badge"></div>
+</header>
+
+<div class="wrap">
+
+  <div id="demo-note" class="mode-note" hidden>
+    ⚠️ Demo dha — dataa intarnetitti hin ol kaa'amu. Faayilicha keessatti <b>API_URL</b> guqii (README daawwali).
+  </div>
+
+  <!-- Heera (stats) -->
+  <div class="stats">
+    <div class="stat"><div class="num" id="st-paid">–</div><div class="lbl">Namoota ji'a kana kaffalan</div></div>
+    <div class="stat"><div class="num" id="st-month">–</div><div class="lbl">Waliigalaa ji'a kana</div></div>
+    <div class="stat"><div class="num" id="st-total">–</div><div class="lbl">Waliigalaa qarshii hunda</div></div>
+  </div>
+
+  <!-- Ji'a filachuu -->
+  <section>
+    <h2>📅 Ji'a filadhu</h2>
+    <div class="picker card">
+      <select id="sel-month" aria-label="Ji'a"></select>
+      <select id="sel-year" aria-label="Waggaa"></select>
+    </div>
+  </section>
+
+  <!-- Tarreensa kaffaluu -->
+  <section>
+    <h2 id="list-title">…</h2>
+    <div id="pay-list"></div>
+  </section>
+
+  <!-- Admin -->
+  <section class="card admin-box" id="admin-box">
+    <h2>🔐 Bulchaa (Admin)</h2>
+    <div id="admin-login">
+      <p class="hint">Kaffaluu fi maatiyoota galchuuf jecha icciitii bulchaa barbaachisa.</p>
+      <div class="demo-note-admin" id="demo-admin-hint" hidden>Demo: jecha icciitii <b>admin123</b> ti.</div>
+      <div class="form-grid">
+        <input type="password" id="pw" placeholder="Jecha icciitii" autocomplete="current-password">
+        <button class="btn" id="btn-login">Seeni</button>
+        <p class="msg" id="login-msg"></p>
+      </div>
+    </div>
+    <div id="admin-panel" hidden>
+      <h3>👤 Maatiyaa haaraa galchuu (yeroo tokko qofa)</h3>
+      <form id="form-member" class="form-grid two">
+        <div><label for="mb-name">Maqaa guutuu</label><input id="mb-name" placeholder="Fkn: Ebisa Megersa" required></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn" type="submit">Maqaa ol kaa'i</button></div>
+        <p class="msg" id="member-msg" style="grid-column:1/-1"></p>
+      </form>
+
+      <h3>💵 Kaffaluu ji'a galchuu</h3>
+      <form id="form-payment" class="form-grid two">
+        <div style="grid-column:1/-1"><label for="pay-member">Maatiyaa filadhu</label><select id="pay-member" required></select></div>
+        <div><label for="pay-amount">Baay'ina (Br)</label><input id="pay-amount" type="number" min="1" step="1" placeholder="Fkn: 500" required></div>
+        <div><label for="pay-day">Guyyaa (1–30)</label><input id="pay-day" type="number" min="1" max="30" required></div>
+        <div><label for="pay-month">Ji'a</label><select id="pay-month"></select></div>
+        <div><label for="pay-year">Waggaa</label><select id="pay-year"></select></div>
+        <div style="grid-column:1/-1;display:flex;align-items:flex-end"><button class="btn" type="submit">Kaffaluu ol kaa'i</button></div>
+        <p class="msg" id="pay-msg" style="grid-column:1/-1"></p>
+      </form>
+
+      <h3>👨‍👩‍👧‍👦 Maatiyoota</h3>
+      <div class="tbl-wrap">
+        <table id="tbl-members">
+          <thead><tr><th>Maqaa</th><th>Yeroo kaffale</th><th>Waliigalaa (Br)</th><th></th></tr></thead>
+          <tbody id="tbl-members-body"></tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px"><button class="btn-ghost" id="btn-logout">Ba'i</button></p>
+    </div>
+  </section>
+
+</div>
+
+<footer>Iqqille Maatiyaa · Waggaa Itoophiyaa (Amete Mihret) · Dataa: Cloudflare D1 · Hosting: Vercel</footer>
+
+<script>
+"use strict";
+/* ================== Qindaa'ina (CONFIG) ==================
+   Erga Worker Cloudflare erga bokkootti bokkatti, URL iyyuu
+   asitti qoodi. Fkn: "https://iqqille-api.yourname.workers.dev"
+   Yoo guquu baatte, fuula kun Demotti (dataa localStorage). */
+const API_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const IS_DEMO = !API_URL || API_URL.indexOf("PASTE_") === 0;
+
+/* ================== Waggaa Itoophiyaa ================== */
+// Ji'a 13 waggaa Itoophiyaa (Afaan Oromoo)
+const ETH_MONTHS = ["Fulbaana","Onkololeessa","Sadaasa","Muddee","Amajjii","Guraandhala","Ebilaa","Caamsaa","Ebla","Waxabajjii","Adoolessa","Hagayya","Qaammee (Pagume)"];
+
+function gregorianToJdn(gy, gm, gd) {
+  const a = Math.floor((14 - gm) / 12);
+  const y = gy + 4800 - a;
+  const m = gm + 12 * a - 3;
+  return gd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+}
+// Epoch 1723856: EC 2000/1/1 = Gregorian 2007-09-12; waggaa utubaale (leap) = year % 4 === 3
+function jdnToEthiopian(jdn) {
+  const d = jdn - 1723856;
+  const cycle = Math.floor(d / 1461);
+  const dof = d % 1461;
+  let yic, doy;
+  if (dof === 1460) { yic = 3; doy = 365; } // Pagume 6 (waggaa utubaale)
+  else { yic = Math.floor(dof / 365); doy = dof % 365; }
+  return { year: cycle * 4 + yic, month: Math.floor(doy / 30) + 1, day: (doy % 30) + 1 };
+}
+function gregorianToEthiopian(gy, gm, gd) { return jdnToEthiopian(gregorianToJdn(gy, gm, gd)); }
+function todayEth() { const n = new Date(); return gregorianToEthiopian(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
+function monthLabel(m) { return ETH_MONTHS[m - 1] || "?"; }
+function payLabel(p) { return monthLabel(p.eth_month) + "/" + p.eth_day + "/" + p.eth_year; }
+
+/* ================== Iddoo darittaa (State) ================== */
+let STATE = { members: [], payments: [], stats: {} };
+let ADMIN_PW = sessionStorage.getItem("iqqille_pw") || "";
+let selMonth, selYear;
+
+/* ================== Demo (localStorage) ================== */
+const DEMO_KEY = "iqqille_demo";
+function demoLoad() {
+  let db = null;
+  try { db = JSON.parse(localStorage.getItem(DEMO_KEY) || "null"); } catch (e) { db = null; }
+  if (!db || !Array.isArray(db.members)) {
+    const t = todayEth();
+    const pm = t.month === 1 ? 13 : t.month - 1, py = t.month === 1 ? t.year - 1 : t.year;
+    db = {
+      members: [
+        { id: 1, name: "Ebisa Megersa" },
+        { id: 2, name: "Ayantu Bekele" },
+        { id: 3, name: "Girma Dinku" },
+        { id: 4, name: "Chaltu Abdissa" }
+      ],
+      payments: [
+        // ji'a darbee
+        { id: 1, member_id: 1, name: "Ebisa Megersa", eth_year: py, eth_month: pm, eth_day: 4, amount: 500 },
+        { id: 2, member_id: 2, name: "Ayantu Bekele", eth_year: py, eth_month: pm, eth_day: 6, amount: 500 },
+        { id: 3, member_id: 3, name: "Girma Dinku", eth_year: py, eth_month: pm, eth_day: 9, amount: 500 },
+        { id: 4, member_id: 4, name: "Chaltu Abdissa", eth_year: py, eth_month: pm, eth_day: 11, amount: 500 },
+        // ji'a ammaa
+        { id: 5, member_id: 1, name: "Ebisa Megersa", eth_year: t.year, eth_month: t.month, eth_day: Math.max(1, t.day - 9), amount: 500 },
+        { id: 6, member_id: 2, name: "Ayantu Bekele", eth_year: t.year, eth_month: t.month, eth_day: Math.max(1, t.day - 5), amount: 500 },
+        { id: 7, member_id: 3, name: "Girma Dinku", eth_year: t.year, eth_month: t.month, eth_day: Math.max(1, t.day - 2), amount: 500 }
+      ],
+      nextId: 8
+    };
+    localStorage.setItem(DEMO_KEY, JSON.stringify(db));
+  }
+  return db;
+}
+function demoSave(db) { localStorage.setItem(DEMO_KEY, JSON.stringify(db)); }
+function demoState(year, month) {
+  const db = demoLoad();
+  const payments = db.payments
+    .filter(p => p.eth_year === year && p.eth_month === month)
+    .sort((a, b) => a.eth_day - b.eth_day || a.name.localeCompare(b.name));
+  const members = db.members.map(m => {
+    const mine = db.payments.filter(p => p.member_id === m.id);
+    return { id: m.id, name: m.name, times_paid: mine.length, total_paid: mine.reduce((s, p) => s + p.amount, 0) };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+  const mt = payments.reduce((s, p) => s + p.amount, 0);
+  const stats = {
+    member_count: db.members.length,
+    paid_count: new Set(payments.map(p => p.member_id)).size,
+    month_total: mt,
+    grand_total: db.payments.reduce((s, p) => s + p.amount, 0)
+  };
+  return { members, payments, stats };
+}
+
+/* ================== API ================== */
+async function apiFetch(path, opts) {
+  const res = await fetch(API_URL + path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+function adminHeaders() {
+  return { "Content-Type": "application/json", "X-Admin-Password": ADMIN_PW };
+}
+async function getState(year, month) {
+  if (IS_DEMO) return demoState(year, month);
+  return apiFetch("/api/state?year=" + year + "&month=" + month);
+}
+async function addMemberApi(name) {
+  if (IS_DEMO) {
+    const db = demoLoad();
+    if (db.members.some(m => m.name.toLowerCase() === name.toLowerCase())) throw new Error("Maqaa kun duraan argate!");
+    db.members.push({ id: db.nextId++, name: name });
+    demoSave(db); return { ok: true };
+  }
+  return apiFetch("/api/members", { method: "POST", headers: adminHeaders(), body: JSON.stringify({ name: name }) });
+}
+async function addPaymentApi(p) {
+  if (IS_DEMO) {
+    const db = demoLoad();
+    const m = db.members.find(x => x.id === p.member_id);
+    if (!m) throw new Error("Maatiyaa filami!");
+    const exist = db.payments.find(x => x.member_id === p.member_id && x.eth_year === p.eth_year && x.eth_month === p.eth_month);
+    if (exist) { exist.amount = p.amount; exist.eth_day = p.eth_day; }
+    else db.payments.push(Object.assign({ id: db.nextId++, name: m.name }, p));
+    demoSave(db); return { ok: true };
+  }
+  return apiFetch("/api/payments", { method: "POST", headers: adminHeaders(), body: JSON.stringify(p) });
+}
+async function deletePaymentApi(id) {
+  if (IS_DEMO) {
+    const db = demoLoad();
+    db.payments = db.payments.filter(p => p.id !== id);
+    demoSave(db); return { ok: true };
+  }
+  return apiFetch("/api/payments/" + id, { method: "DELETE", headers: adminHeaders() });
+}
+async function verifyPassword(pw) {
+  if (IS_DEMO) return pw === "admin123";
+  const r = await fetch(API_URL + "/api/verify", { headers: { "X-Admin-Password": pw } });
+  return r.ok;
+}
+/* ================== Fakkii (Render) ================== */
+function esc(s) { const d = document.createElement("div"); d.textContent = String(s); return d.innerHTML; }
+function fmtBr(n) { return Number(n || 0).toLocaleString("en-US") + " Br"; }
+function setMsg(id, text, cls) { const el = document.getElementById(id); el.textContent = text || ""; el.className = "msg" + (cls ? " " + cls : ""); }
+
+function renderStats() {
+  const s = STATE.stats || {};
+  document.getElementById("st-paid").textContent = (s.paid_count || 0) + " / " + (s.member_count || 0);
+  document.getElementById("st-month").textContent = fmtBr(s.month_total);
+  document.getElementById("st-total").textContent = fmtBr(s.grand_total);
+}
+
+function renderPayments() {
+  const list = document.getElementById("pay-list");
+  const m = parseInt(selMonth.value, 10), y = parseInt(selYear.value, 10);
+  document.getElementById("list-title").textContent = "💵 Kaffaluu ji'a " + monthLabel(m) + " " + y;
+  const pays = STATE.payments || [];
+  if (!pays.length) { list.innerHTML = '<p class="empty">Ji\'a kana keessa kaffaluun hin galmeemame.</p>'; return; }
+  list.innerHTML = pays.map(p =>
+    '<div class="pay-card">' +
+      '<div class="row"><span class="lbl">Maqaa:</span> ' + esc(p.name) + '</div>' +
+      '<div class="row"><span class="lbl">Ji\'a:</span> ' + esc(payLabel(p)) + '</div>' +
+      '<div class="row"><span class="lbl">Baay\'ina:</span> <span class="amt">' + fmtBr(p.amount) + '</span></div>' +
+      (ADMIN_PW ? '<button class="btn-del" data-del="' + p.id + '">Haqi</button>' : '') +
+    '</div>').join("");
+}
+
+function renderMembers() {
+  const tb = document.getElementById("tbl-members-body");
+  const ms = STATE.members || [];
+  tb.innerHTML = ms.length ? ms.map(m =>
+    '<tr><td>' + esc(m.name) + '</td><td>' + (m.times_paid || 0) + ' yeroo</td><td>' + fmtBr(m.total_paid) + '</td>' +
+    '<td><button class="mini" data-add="' + m.id + '">+ Kaffaluu</button></td></tr>').join("")
+    : '<tr><td colspan="4">Maatiyoonni hin jiru. Maqaa ol kaa\'i.</td></tr>';
+  const sel = document.getElementById("pay-member");
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">— Maatiyaa filadhu —</option>' + ms.map(m => '<option value="' + m.id + '">' + esc(m.name) + '</option>').join("");
+  if (cur && ms.some(m => String(m.id) === cur)) sel.value = cur;
+}
+
+function renderAll() {
+  renderStats(); renderPayments();
+  if (ADMIN_PW) renderMembers();
+}
+
+/* ================== Fakkii bulchaa ================== */
+function showAdmin(on) {
+  document.getElementById("admin-login").hidden = on;
+  document.getElementById("admin-panel").hidden = !on;
+  document.getElementById("admin-box").classList.toggle("open", on);
+  if (on) renderMembers();
+}
+
+async function fetchState() {
+  try {
+    STATE = await getState(parseInt(selYear.value, 10), parseInt(selMonth.value, 10));
+    renderAll();
+  } catch (e) {
+    document.getElementById("pay-list").innerHTML = '<p class="empty">Dogoggora: ' + esc(e.message) + '</p>';
+  }
+}
+
+/* ================== Ta'ii (Events) ================== */
+function fillMonths(sel) {
+  sel.innerHTML = ETH_MONTHS.map((nm, i) => '<option value="' + (i + 1) + '">' + (i + 1) + " – " + nm + '</option>').join("");
+}
+function fillYears(sel, lo, hi) {
+  let h = ""; for (let y = lo; y <= hi; y++) h += '<option value="' + y + '">' + y + '</option>';
+  sel.innerHTML = h;
+}
+
+async function doLogin() {
+  const pw = document.getElementById("pw").value;
+  if (!pw) { setMsg("login-msg", "Jecha icciitii galchi.", "err"); return; }
+  try {
+    const ok = await verifyPassword(pw);
+    if (ok) {
+      ADMIN_PW = pw; sessionStorage.setItem("iqqille_pw", pw);
+      setMsg("login-msg", ""); showAdmin(true); fetchState();
+    } else setMsg("login-msg", "Jecha icciitii dogoggora!", "err");
+  } catch (e) { setMsg("login-msg", "Dogoggora: " + e.message, "err"); }
+}
+
+function init() {
+  const t = todayEth();
+  document.getElementById("today-badge").textContent = "Har'a: " + monthLabel(t.month) + " " + t.day + ", " + t.year;
+
+  selMonth = document.getElementById("sel-month");
+  selYear = document.getElementById("sel-year");
+  fillMonths(selMonth); fillMonths(document.getElementById("pay-month"));
+  fillYears(selYear, t.year - 2, t.year + 1); fillYears(document.getElementById("pay-year"), t.year - 2, t.year + 1);
+  selMonth.value = t.month; selYear.value = t.year;
+  document.getElementById("pay-month").value = t.month;
+  document.getElementById("pay-year").value = t.year;
+  document.getElementById("pay-day").value = t.day;
+
+  if (IS_DEMO) {
+    document.getElementById("demo-note").hidden = false;
+    document.getElementById("demo-admin-hint").hidden = false;
+    document.getElementById("mode-badge").innerHTML = '<span class="badge warn">Demo — dataa hin ol kaa\'amu</span>';
+  }
+
+  selMonth.addEventListener("change", fetchState);
+  selYear.addEventListener("change", fetchState);
+  document.getElementById("btn-login").addEventListener("click", doLogin);
+  document.getElementById("pw").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doLogin(); } });
+  document.getElementById("btn-logout").addEventListener("click", () => {
+    ADMIN_PW = ""; sessionStorage.removeItem("iqqille_pw"); showAdmin(false); renderAll();
+  });
+
+  document.getElementById("form-member").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const name = document.getElementById("mb-name").value.trim();
+    if (!name) { setMsg("member-msg", "Maqaa barbaachisa!", "err"); return; }
+    try {
+      await addMemberApi(name);
+      document.getElementById("mb-name").value = "";
+      setMsg("member-msg", "Maaticha/maatichaan ol kaa'e! ✅", "ok");
+      fetchState();
+    } catch (e) { setMsg("member-msg", e.message, "err"); }
+  });
+
+  document.getElementById("form-payment").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const member = parseInt(document.getElementById("pay-member").value, 10);
+    const amount = parseFloat(document.getElementById("pay-amount").value);
+    const day = parseInt(document.getElementById("pay-day").value, 10);
+    const month = parseInt(document.getElementById("pay-month").value, 10);
+    const year = parseInt(document.getElementById("pay-year").value, 10);
+    if (!member) { setMsg("pay-msg", "Maatiyaa filami!", "err"); return; }
+    if (!(amount > 0)) { setMsg("pay-msg", "Baay'ina sirrii galchi (fkn 500).", "err"); return; }
+    if (!(day >= 1 && day <= 30)) { setMsg("pay-msg", "Guyyaan 1 hanga 30 qofa.", "err"); return; }
+    try {
+      await addPaymentApi({ member_id: member, eth_year: year, eth_month: month, eth_day: day, amount: amount });
+      document.getElementById("pay-amount").value = "";
+      setMsg("pay-msg", "Kaffaluun ol kaa'e! ✅", "ok");
+      selMonth.value = month; selYear.value = year;
+      fetchState();
+    } catch (e) { setMsg("pay-msg", e.message, "err"); }
+  });
+
+  document.getElementById("pay-list").addEventListener("click", async ev => {
+    const btn = ev.target.closest("[data-del]");
+    if (!btn || !ADMIN_PW) return;
+    if (!confirm("Dhugumatti kaffaluu kana haquu barbaaddaa?")) return;
+    try { await deletePaymentApi(parseInt(btn.dataset.del, 10)); fetchState(); }
+    catch (e) { alert("Haqchuun hin dandeenye: " + e.message); }
+  });
+
+  document.getElementById("tbl-members-body").addEventListener("click", ev => {
+    const btn = ev.target.closest("[data-add]");
+    if (!btn) return;
+    document.getElementById("pay-member").value = btn.dataset.add;
+    document.getElementById("pay-amount").focus();
+    document.getElementById("form-payment").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  if (ADMIN_PW) {
+    verifyPassword(ADMIN_PW).then(ok => { if (ok) showAdmin(true); else { ADMIN_PW = ""; sessionStorage.removeItem("iqqille_pw"); } }).catch(() => {});
+  }
+  fetchState();
+}
+
+init();
+</script>
+</body>
+</html>
